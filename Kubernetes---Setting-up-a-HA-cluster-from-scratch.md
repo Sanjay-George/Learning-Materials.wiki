@@ -34,8 +34,45 @@ Read more here:
 2. https://kubernetes.io/docs/tasks/tls/managing-tls-in-a-cluster/
 3. https://kubernetes.io/docs/reference/access-authn-authz/kubelet-tls-bootstrapping/
 
+**1. Provision a custom CA**
 
+This CA will be used to generate TLS certificates for nodes.
 
+**2. Generate and Distribute TLS Certificates for each component**
+
+***
+
+### Generate kube config Files for Authentication
+Kube config files enable the worker nodes to discover and authenticate the api servers. Need to generate kubeconfig files for 
+* controller manager
+* kubelet 
+* kube-proxy
+* scheduler 
+* admin (user)
+
+Example: Generating config for kubelet (worker) 
+```
+for instance in worker-0 worker-1 worker-2; do
+  kubectl config set-cluster kubernetes-the-hard-way \
+    --certificate-authority=ca.pem \
+    --embed-certs=true \
+    --server=https://${KUBERNETES_PUBLIC_ADDRESS}:6443 \
+    --kubeconfig=${instance}.kubeconfig
+
+  kubectl config set-credentials system:node:${instance} \
+    --client-certificate=${instance}.pem \
+    --client-key=${instance}-key.pem \
+    --embed-certs=true \
+    --kubeconfig=${instance}.kubeconfig
+
+  kubectl config set-context default \
+    --cluster=kubernetes-the-hard-way \
+    --user=system:node:${instance} \
+    --kubeconfig=${instance}.kubeconfig
+
+  kubectl config use-context default --kubeconfig=${instance}.kubeconfig
+done
+```
 
 
 
