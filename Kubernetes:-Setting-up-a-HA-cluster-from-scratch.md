@@ -30,9 +30,8 @@ SSH access will be required for further configuration of each node (controllers 
 TLS certificates are required for following components: etcd, kube-apiserver, kube-controller-manager, kube-scheduler, kubelet, and kube-proxy.
 
 Read more here: 
-1. https://kubernetes.io/docs/tasks/administer-cluster/certificates/
-2. https://kubernetes.io/docs/tasks/tls/managing-tls-in-a-cluster/
-3. https://kubernetes.io/docs/reference/access-authn-authz/kubelet-tls-bootstrapping/
+1. https://kubernetes.io/docs/setup/best-practices/certificates/ 
+
 
 **1. Provision a custom CA**
 
@@ -86,3 +85,8 @@ done
 2. For AWS and Azure
 * https://github.com/prabhatsharma/kubernetes-the-hard-way-aws
 * https://github.com/ivanfioravanti/kubernetes-the-hard-way-on-azure
+
+3. Kubernetes Cluster PKI
+* https://kubernetes.io/docs/tasks/administer-cluster/certificates/
+* https://kubernetes.io/docs/tasks/tls/managing-tls-in-a-cluster/
+* https://kubernetes.io/docs/reference/access-authn-authz/kubelet-tls-bootstrapping/
