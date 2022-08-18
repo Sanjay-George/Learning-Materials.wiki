@@ -1,8 +1,8 @@
 Understand the steps involved in setting up a kubernetes cluster on a cloud provider. 
 
-## Steps
+## Steps 🪜
 
-### Provision Compute Resources 
+### Provision Compute Resources 🧑‍💻
 **1. Create VPC, Subnets, Firewall rules**
 * Ensure subnet is large enough for the number of nodes in cluster
 * Create multiple subnets for multi-zone cluster
@@ -26,7 +26,7 @@ SSH access will be required for further configuration of each node (controllers 
 
 ***
 
-### Provision CA & Generate TLS Certificates
+### Provision CA & Generate TLS Certificates 📜
 TLS certificates are required for following components: etcd, kube-apiserver, kube-controller-manager, kube-scheduler, kubelet, and kube-proxy.
 
 Read more here: https://kubernetes.io/docs/setup/best-practices/certificates/ 
@@ -39,7 +39,7 @@ This CA will be used to generate TLS certificates for nodes.
 
 ***
 
-### Generate kube config Files for Authentication
+### Generate kube config Files for Authentication ⚙️
 Kube config files enable the worker nodes to discover and authenticate the api servers. Need to generate kubeconfig files for 
 * controller manager
 * kubelet 
@@ -77,7 +77,7 @@ done
 
 
 
-## References
+## References 📚
 1. GitHub Tutorial - Kubernetes the Hard Way
 * GCP - https://github.com/kelseyhightower/kubernetes-the-hard-way (For GCP)
 * AWS - https://github.com/prabhatsharma/kubernetes-the-hard-way-aws
