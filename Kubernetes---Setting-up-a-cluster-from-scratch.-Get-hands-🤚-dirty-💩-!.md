@@ -1,0 +1,50 @@
+Understand the steps involved in setting up a kubernetes cluster on a cloud provider. 
+
+## Steps
+
+### Provision Compute Resources 
+**1. Create VPC, Subnets, Firewall rules**
+* Ensure subnet is large enough for the number of nodes in cluster
+* Create multiple subnets for multi-zone cluster
+* Firewall rules should allow 
+* * Internal communication across all ports
+* * External communication for SSH (TCP:22), HTTPS (TCP:6443), ICMP
+
+**2. Create Static IP for the Load Balancer in front of Kube API servers**
+
+**3. Create 3 nodes for hosting the control plane**
+
+Assign private IP for each node from the subnet created.
+
+**4. Create 3 worker nodes**
+
+Each worker instance requires a pod subnet allocation from the Kubernetes cluster CIDR range, for configuring container networking.
+
+**5. Test SSH Access**
+
+SSH access will be required for further configuration of each node (controllers and workers). Test if SSH login is working from local machine.
+
+***
+
+### Provision CA & Generate TLS Certificates
+TLS certificates are required for following components: etcd, kube-apiserver, kube-controller-manager, kube-scheduler, kubelet, and kube-proxy.
+
+Read more here: 
+1. https://kubernetes.io/docs/tasks/administer-cluster/certificates/
+2. https://kubernetes.io/docs/tasks/tls/managing-tls-in-a-cluster/
+3. https://kubernetes.io/docs/reference/access-authn-authz/kubelet-tls-bootstrapping/
+
+
+
+
+
+
+
+
+
+## References
+1. https://github.com/kelseyhightower/kubernetes-the-hard-way (For GCP)
+
+2. For AWS and Azure
+* https://github.com/prabhatsharma/kubernetes-the-hard-way-aws
+* https://github.com/ivanfioravanti/kubernetes-the-hard-way-on-azure
