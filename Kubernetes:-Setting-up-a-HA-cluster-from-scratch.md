@@ -74,6 +74,7 @@ for instance in worker-0 worker-1 worker-2; do
 done
 ```
 
+### Distribute generated kube config files to appropriate nodes (worker or controller)
 
 
 
