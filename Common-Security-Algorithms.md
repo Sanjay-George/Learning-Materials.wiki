@@ -3,7 +3,7 @@ Secure Shell is a protocol that allows users to securely login into remote machi
 
 ### How does it work?
 **Before login:**
-1. Create a SSH key pair 🗝️🔑 - public and private key. Only the client will have the private key. Public key will be deployed to the server.
+1. Create a SSH key pair 🗝️🔑 - public and private key. Only the client must have the private key. Public key should be deployed to the server. (For cloud 🌦️ servers, this is usually done by cloud-init)
 
 **During Login:**
 1. Client 👰 informs the server 🖥️ which public key to use 
