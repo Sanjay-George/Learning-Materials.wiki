@@ -2,10 +2,10 @@
 Secure Shell is a protocol that allows users to securely login into remote machines over unsecure (public) network.
 
 ### How does it work?
-Before login: 
+**Before login:**
 1. Create a SSH key pair 🗝️🔑 - public and private key. Only the client will have the private key. Public key will be deployed to the server.
 
-During Login:
+**During Login:**
 1. Client 👰 informs the server 🖥️ which public key to use 
 2. Server 🖥️ does the following
 * Generate a random string `rand_string`
