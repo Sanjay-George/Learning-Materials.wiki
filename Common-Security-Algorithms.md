@@ -22,3 +22,6 @@ Secure Shell is a protocol that allows users to securely login into remote machi
 * Compares the hash sent by client with the hash generated on server. `compare(client_hash, server_hash)`
 
 If the hashes match, the connection is secure, and login is permitted.
+
+## TLS (HTTPS)
+https://www.youtube.com/watch?v=67kItGjvRs0&ab_channel=ByteByteGo
