@@ -35,6 +35,8 @@
 * This will generate signed certificate in `./issued` folder with the provided `<requestName>`
 
 
+### Distribute keys
+![image](https://user-images.githubusercontent.com/10389062/189534585-d5a4365d-cfb4-4823-ad9e-22982da01753.png)
 
 
 
