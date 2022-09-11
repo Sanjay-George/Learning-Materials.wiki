@@ -36,8 +36,7 @@
 
 
 ### Distribute keys
-![image](https://user-images.githubusercontent.com/10389062/189534585-d5a4365d-cfb4-4823-ad9e-22982da01753.png)
-
+![image](https://user-images.githubusercontent.com/10389062/189534657-8afbfe4e-7d20-4a9b-af0a-110fb1676e53.png)
 
 
 
