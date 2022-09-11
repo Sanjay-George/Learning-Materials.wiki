@@ -40,3 +40,5 @@
 
 
 
+## Issues:
+1. https://community.openvpn.net/openvpn/wiki/253-tls-error-tls-key-negotiation-failed-to-occur-within-60-seconds-check-your-network-connectivity [TLS negotation failing from client]
