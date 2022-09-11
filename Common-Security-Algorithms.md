@@ -25,3 +25,6 @@ If the hashes match, the connection is secure, and login is permitted.
 
 ## TLS (HTTPS)
 https://www.youtube.com/watch?v=67kItGjvRs0&ab_channel=ByteByteGo
+
+## PKI
+https://easy-rsa.readthedocs.io/en/latest/intro-to-PKI/
