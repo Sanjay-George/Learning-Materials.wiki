@@ -32,6 +32,8 @@
 
 `<type>` can be one of `client`, `server`, `ca`
 
+* This will generate signed certificate in `./issued` folder with the provided `<requestName>`
+
 
 
 
