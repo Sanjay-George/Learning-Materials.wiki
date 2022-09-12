@@ -38,7 +38,8 @@
 ### Distribute keys
 ![image](https://user-images.githubusercontent.com/10389062/189534657-8afbfe4e-7d20-4a9b-af0a-110fb1676e53.png)
 
-
+### Edit server and client configuration files
+ 
 
 ## Issues:
 1. https://community.openvpn.net/openvpn/wiki/253-tls-error-tls-key-negotiation-failed-to-occur-within-60-seconds-check-your-network-connectivity [TLS negotation failing from client]
