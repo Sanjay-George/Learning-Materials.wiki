@@ -22,3 +22,11 @@ https://cloud.google.com/compute/docs/instances/startup-scripts/linux
 **Cause**: Line endings in Windows/DOS (CRLF) are different from UNIX (LF). So while writing the start up script in VSCode / Notepad++, CRLF might be used by default.
 **Solution:**
 https://stackoverflow.com/questions/14219092/bash-script-and-bin-bashm-bad-interpreter-no-such-file-or-directory
+
+## NETWORKING
+### NAT
+Without NAT, VMs without public IPs can't connect to internet.
+
+https://cloud.google.com/nat/docs/overview
+
+https://cloud.google.com/nat/docs/set-up-manage-network-address-translation
