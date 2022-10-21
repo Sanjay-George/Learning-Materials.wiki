@@ -14,3 +14,10 @@ https://cloud.google.com/compute/docs/images/os-details
 ### Startup script 
 To run a script when VM boots up (cloud init)
 https://cloud.google.com/compute/docs/instances/startup-scripts/linux
+
+**Issues**
+
+**1. Start up script doesn't execute due to `bad interpreter`error:**
+![image](https://user-images.githubusercontent.com/10389062/197178739-fd2fc2a5-175d-4df0-a86f-9e320191bda5.png)
+**Solution:**
+https://stackoverflow.com/questions/14219092/bash-script-and-bin-bashm-bad-interpreter-no-such-file-or-directory
