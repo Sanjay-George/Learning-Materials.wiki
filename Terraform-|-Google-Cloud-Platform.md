@@ -26,7 +26,7 @@ https://cloud.google.com/compute/docs/instances/startup-scripts/linux
 **Solution:**
 https://stackoverflow.com/questions/14219092/bash-script-and-bin-bashm-bad-interpreter-no-such-file-or-directory
 
-## NETWORKING
+## Networking
 ### NAT
 Without NAT, VMs without public IPs can't connect to internet.
 
