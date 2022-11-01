@@ -194,3 +194,5 @@ done making parallel calls with partial failure handling for id: 2
 {"id":3,"message":"The call was successfull","status":200,"timeout":5000}  // slowest
 done making parallel calls with partial failure handling for id: 3
 ```
+Here, all 3 calls return after 5 seconds, since the slowest microservice call in each of them takes 5 seconds. Also, even if any microservice call fails, it gracefully handled and returned with the appropriate error status and code.
+
