@@ -5,7 +5,7 @@ The point of this Wiki is to show the various ways to use JS promises, and speci
 
 Let's get started!
 
-## Async call
+## Async function to simulate microservice calls
 Let's create an async method `callService` (stupid name, I know). This async function will represent calls to different microservice endpoints from the API gateway. 
 
 ```js
@@ -36,24 +36,25 @@ Assume the API gateway is supposed to make calls to 4 microservice endpoints and
 async function makeSeriesCalls(id) {
   console.log("making series calls for id: " + id);
   try {
+    // simulate calls to 4 microservice endpoints
     const res1 = await callService(id);
     const res2 = await callService(id);
     const res3 = await callService(id);
     const res4 = await callService(id);
     console.log(res1, res2, res3, res4);
-
   }
   catch (ex) {
-    console.log(ex)
+    console.error(ex)
   }
   console.log("\ndone making series calls for id: " + id + "\n\n");
 }
 ```
 The program awaits the first promise to `fulfill` before calling the second one and so on. **The total time taken for all 4 calls would be the sum of time taken for each call** (well, maybe slightly more due to the event loop). Also, note that **if one of the 4 calls** `reject` then all calls below it won't be made, since the execution will go into the `catch` block. This can be fixed by refactoring the code (use a `for` loop and add `try catch` inside). 
 
-While awaiting, the program (main thread) may execute other programs. Let's simulate this by calling `makeSeriesCalls()` 3 times from the global context.
+While awaiting, the program (main thread) may execute other programs. Let's simulate this by calling `makeSeriesCalls()` 3 times from the global context. 
 
 ```js
+// simulate calling API gateway from client web server 3 times
 makeSeriesCalls(1);
 makeSeriesCalls(2);
 makeSeriesCalls(3);
