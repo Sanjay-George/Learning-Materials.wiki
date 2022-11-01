@@ -141,3 +141,6 @@ Hence, by using `Promise.all()` we are able to make parallel calls and reduce th
 
 ## Parallel calls using `Promise.allSettled()`
 
+## Aside: Parallelism and single-threaded JS
+JS is single-threaded. So concurrent execution of processes just seem concurrent, they aren't really. It's just a quick switch between different processes, which is at the core of async programming. If you really want parallel execution in JS, use [worker threads](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API).
+
