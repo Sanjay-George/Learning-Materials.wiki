@@ -20,7 +20,7 @@ Let's create an async method `callService` (stupid name, I know). This async fun
       if (!timeout) {
         reject(JSON.stringify({ id: id, message: "Internal exception", status: 500, timeout: timeout }))
       }
-      resolve(JSON.stringify({ id: id, message: "Success", status: 200, timeout: timeout }));
+      resolve(JSON.stringify({ id: id, message: "The call was successfull", status: 200, timeout: timeout }));
     }, timeout);
   });
 }
@@ -105,6 +105,39 @@ async function makeParallelCalls(id) {
   console.log("\ndone making parallel calls for id: " + id + "\n");
 }
 ```
-`Promise.all()` [MDN Link](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all) takes an iterable of promises and returns a single promise, which resolves when all of the promises resolve, and rejects if one of them reject. So, if one of the calls rejects, then we don't get the result for any of the calls, which means there is no support for partial failure handling.  
+`Promise.all()` [MDN Link](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all) takes an iterable of promises and returns a single promise, which resolves when all of the promises resolve, and rejects if one of them reject. So, if one of the calls rejects, we don't get the result for any of the calls, which means there is no support for partial failure handling. **The total time taken for all 4 calls, assuming none of them reject, will be the time taken for the slowest call (maximum timeout)**
+```js
+// simulate calling API gateway from client web server 3 times
+makeParallelCalls(1);
+makeParallelCalls(2);
+makeParallelCalls(3);
+``` 
 
+### Output 
+One possible output is shown below:
+```
+making parallel calls for id: 1
+making parallel calls for id: 2
+making parallel calls for id: 3
+
+{"id":3,"message":"Internal exception","status":500,"timeout":0}
+done making parallel calls for id: 3
+
+{"id":2,"message":"The call was successfull","status":200,"timeout":3000}
+{"id":2,"message":"The call was successfull","status":200,"timeout":3000} 
+{"id":2,"message":"The call was successfull","status":200,"timeout":2000} 
+{"id":2,"message":"The call was successfull","status":200,"timeout":4000} // slowest
+done making parallel calls for id: 2
+
+{"id":1,"message":"The call was successfull","status":200,"timeout":5000} // slowest
+{"id":1,"message":"The call was successfull","status":200,"timeout":4000} 
+{"id":1,"message":"The call was successfull","status":200,"timeout":5000} // slowest
+{"id":1,"message":"The call was successfull","status":200,"timeout":3000}
+done making parallel calls for id: 1
+```
+Calls #3 fails immediately due to one of the microservice calls getting rejected. Call #2 resolves after 4 seconds (which is the most time taken by a microservice call within call #2) and call #1 resolves after 5 seconds (same reason).
+
+Hence, by using `Promise.all()` we are able to make parallel calls and reduce the overall time for making async calls, but we aren't able to handle partial failures gracefully.
+
+## Parallel calls using `Promise.allSettled()`
 
