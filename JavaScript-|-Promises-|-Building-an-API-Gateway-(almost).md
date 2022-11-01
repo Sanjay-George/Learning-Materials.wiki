@@ -105,7 +105,7 @@ async function makeParallelCalls(id) {
   console.log("\ndone making parallel calls for id: " + id + "\n");
 }
 ```
-`Promise.all()` [[MDN Link](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)] takes an iterable of promises and returns a single promise, which resolves when all of the promises resolve, and rejects if one of them reject. So, if one of the calls rejects, we don't get the result for any of the calls, which means there is no support for partial failure handling. **The total time taken for all 4 calls, assuming none of them reject, will be the time taken for the slowest call (maximum timeout)**
+`Promise.all()` [[MDN Link](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)] takes an iterable of promises and returns a single promise, which resolves when all of the promises resolve, and rejects if one of them reject. So, if one of the calls rejects, we don't get the result for any of the calls, which means there is **no support for partial failure handling**. **The total time taken for all 4 calls, assuming none of them reject, will be the time taken for the slowest call (maximum timeout)**
 ```js
 // simulate calling API gateway from client web server 3 times
 makeParallelCalls(1);
@@ -140,7 +140,57 @@ Calls #3 fails immediately due to one of the microservice calls getting rejected
 Hence, by using `Promise.all()` we are able to make parallel calls and reduce the overall time for making async calls, but we aren't able to handle partial failures gracefully.
 
 ## Parallel calls using `Promise.allSettled()`
+`Promise.allSettled()` is another promise method that allows concurrent execution of promise tasks. 
 
 ## Aside: Parallelism and single-threaded JS
-JS is single-threaded. So concurrent execution of processes just seem concurrent, they aren't really. It's just a quick switch between different processes, which is at the core of async programming. If you really want parallel execution in JS, use [worker threads](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API).
+JS is single-threaded. So concurrent execution of tasks just seem concurrent, they aren't really. It's just a quick switch between different tasks, which is at the core of async programming. If you really want parallel execution in JS, use [worker threads](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API).
 
+```js
+async function makeParallelCallsWithSettle(id) {
+  console.log("making parallel calls with partial failure handling for id: " + id);
+  const [res1, res2, res3, res4] = await Promise.allSettled(
+    [
+      callService(id),
+      callService(id),
+      callService(id),
+      callService(id),
+    ]
+  )
+  console.log(res1.value || res1.reason, res2.value || res2.reason, res3.value || res3.reason , res4.value || res4.reason);
+  console.log("\ndone making parallel calls with partial failure handling for id: " + id + "\n\n");
+}
+```
+`Promise.allSettled()` [[MDN Link](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled)] takes an iterable of promises and returns a new promise that resolves **when all of the input promises are resolved**. It returns an array of objects describing what happened to each of the promise. This enables us to handle **partial failure gracefully**, while making parallel calls. **The total time taken for all 4 calls, will be the time taken for the slowest call (maximum timeout) which did not reject.**
+
+```js
+// you know the drill!
+makeParallelCallsWithSettle(1);
+makeParallelCallsWithSettle(2);
+makeParallelCallsWithSettle(3);
+```
+
+### Output
+One possible output:
+```
+making parallel calls with partial failure handling for id: 1
+making parallel calls with partial failure handling for id: 2
+making parallel calls with partial failure handling for id: 3
+
+{"id":1,"message":"The call was successfull","status":200,"timeout":4000} 
+{"id":1,"message":"The call was successfull","status":200,"timeout":4000} 
+{"id":1,"message":"Internal exception","status":500,"timeout":0}           // failed
+{"id":1,"message":"The call was successfull","status":200,"timeout":5000}  // slowest
+done making parallel calls with partial failure handling for id: 1
+
+{"id":2,"message":"The call was successfull","status":200,"timeout":4000} 
+{"id":2,"message":"The call was successfull","status":200,"timeout":5000}  // slowest
+{"id":2,"message":"The call was successfull","status":200,"timeout":4000}   
+{"id":2,"message":"Internal exception","status":500,"timeout":0}           // failed
+done making parallel calls with partial failure handling for id: 2
+
+{"id":3,"message":"The call was successfull","status":200,"timeout":3000} 
+{"id":3,"message":"The call was successfull","status":200,"timeout":4000} 
+{"id":3,"message":"Internal exception","status":500,"timeout":0}           // failed
+{"id":3,"message":"The call was successfull","status":200,"timeout":5000}  // slowest
+done making parallel calls with partial failure handling for id: 3
+```
