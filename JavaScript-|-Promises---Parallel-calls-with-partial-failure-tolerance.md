@@ -27,3 +27,29 @@ Let's create an async method `callService` (stupid name, I know). This async fun
 ``` 
 
 The `timeouts` variable contains various timeout that we will use to simulate different time taken for each microservice response. We will use a timeout of 0 to simulate a failure in the call to a microservice.  
+
+## Serial calls to promises
+
+Assume the API gateway is supposed to make calls to 4 microservice endpoints and get corresponding results. If we `await` the calls one-by-one as shown below, the calls happen in series. 
+
+```js
+async function makeSeriesCalls(id) {
+  console.log("making series calls for id: " + id);
+  try {
+    const res1 = await callService(id);
+    const res2 = await callService(id);
+    const res3 = await callService(id);
+    const res4 = await callService(id);
+    console.log(res1, res2, res3, res4);
+
+  }
+  catch (ex) {
+    console.log(ex)
+  }
+  console.log("\ndone making series calls for id: " + id + "\n\n");
+}
+```
+The program awaits the first promise to `fulfill` before calling the second one and so on. The total time taken for all 4 calls would be the sum of time taken for each call (well, maybe slightly more due to the event loop).
+
+While awaiting, the program (main thread) may execute other programs. Let's simulate this by calling  
+
