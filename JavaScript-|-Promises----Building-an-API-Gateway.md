@@ -46,10 +46,10 @@ async function makeSeriesCalls(id) {
   catch (ex) {
     console.error(ex)
   }
-  console.log("\ndone making series calls for id: " + id + "\n\n");
+  console.log("\ndone making series calls for id: " + id + "\n");
 }
 ```
-The program awaits the first promise to `fulfill` before calling the second one and so on. **The total time taken for all 4 calls would be the sum of time taken for each call** (well, maybe slightly more due to the event loop). Also, note that **if one of the 4 calls** `reject` then all calls below it won't be made, since the execution will go into the `catch` block. This can be fixed by refactoring the code (use a `for` loop and add `try catch` inside). 
+The program awaits the first promise to `fulfill` before calling the second one and so on. **The total time taken for all 4 calls would be the sum of time taken for each call** (well, maybe slightly more due to the event loop). Also, note that if one of the 4 calls `reject`, then all calls below it won't be made, since the execution will go into the `catch` block. This can be fixed by refactoring the code (use a `for` loop and add `try catch` inside). 
 
 While awaiting, the program (main thread) may execute other programs. Let's simulate this by calling `makeSeriesCalls()` 3 times from the global context. 
 
@@ -79,4 +79,32 @@ done making series calls for id: 1
 done making series calls for id: 2
 ```
 The important part to note is that the successful call, ie. call #2, returned the result after 13s, which is the sum of time taken for each call. The calls #3 and #1 returned internal exception because one of the inner calls to the microservice failed, and we didn't implement partial failure handling. Well, this is not desired in an API gateway. We would wanna call the microservices in parallel. 
+
+
+## Parallel calls using `Promise.all()`
+In order to make parallel calls, we can use `Promise.all()`. 
+
+```js
+async function makeParallelCalls(id) {
+  console.log("making parallel calls for id: " + id);
+  try {
+    // simulate 4 parallel calls 
+    const [res1, res2, res3, res4] = await Promise.all(
+      [
+        callService(id),
+        callService(id),
+        callService(id),
+        callService(id),
+      ]
+    )
+    console.log(res1, res2, res3, res4);
+  }
+  catch (ex) {
+    console.log(ex)
+  }
+  console.log("\ndone making parallel calls for id: " + id + "\n");
+}
+```
+`Promise.all()` [MDN Link](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all) takes an iterable of promises and returns a single promise, which resolves when all of the promises resolve, and rejects if one of them reject. So, if one of the calls rejects, then we don't get the result for any of the calls, which means there is no support for partial failure handling.  
+
 
