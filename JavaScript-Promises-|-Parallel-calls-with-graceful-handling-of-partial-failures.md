@@ -1,9 +1,9 @@
-## JavaScript Promises
+# JavaScript Promises 🤝
 There are a million resources on what JS promises are. I am not gonna repeat them here. Just check out the [MDN docs here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 
 The point of this Wiki is to show the various ways to use JS promises, and specifically point out a way to make _parallel async calls_ with _partial failure handling_. This would be especially useful for API gateways, where calls to different microservices are to be made in parallel and in case some of the calls fail, the results from the remaining microservices need to be returned in a graceful manner. 
 
-Let's get started!
+Let's get started! 🏃
 
 ## Async function to simulate microservice calls
 Let's create an async method `callService` (stupid name, I know). This async function will represent calls to different microservice endpoints from the API gateway. 
@@ -142,9 +142,6 @@ Hence, by using `Promise.all()` we are able to make parallel calls and reduce th
 ## Parallel calls using `Promise.allSettled()`
 `Promise.allSettled()` is another promise method that allows concurrent execution of promise tasks. 
 
-## Aside: Parallelism and single-threaded JS
-JS is single-threaded. So concurrent execution of tasks just seem concurrent, they aren't really. It's just a quick switch between different tasks, which is at the core of async programming. If you really want parallel execution in JS, use [worker threads](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API).
-
 ```js
 async function makeParallelCallsWithSettle(id) {
   console.log("making parallel calls with partial failure handling for id: " + id);
@@ -194,5 +191,11 @@ done making parallel calls with partial failure handling for id: 2
 {"id":3,"message":"The call was successfull","status":200,"timeout":5000}  // slowest
 done making parallel calls with partial failure handling for id: 3
 ```
-Here, all 3 calls return after 5 seconds, since the slowest microservice call in each of them takes 5 seconds. Also, even if any microservice call fails, it gracefully handled and returned with the appropriate error status and code.
+Here, all 3 calls return after 5 seconds, since the slowest microservice call in each of them takes 5 seconds. Also, even if any microservice call fails, it is gracefully handled and returned with the appropriate error status and code. 
+
+## Aside: Parallelism and single-threaded JS
+JS is single-threaded. So concurrent execution of tasks just seem concurrent, they aren't really. It's just a quick switch between different tasks, which is at the core of async programming. If you really want parallel execution in JS, use [worker threads](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API).
+
+## Outro
+Bye! 🙋‍♂️
 
