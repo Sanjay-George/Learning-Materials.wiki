@@ -10,7 +10,7 @@ Let's create an async method `callService` (stupid name, I know). This async fun
 
 ```js
  async function callService(id) {
-  const timeouts = [3000, 2000, 5000, 4000, 0, 0,];
+  const timeouts = [3000, 2000, 5000, 4000, 0, 0];
 
   return new Promise((resolve, reject) => {
     const i = Math.floor(Math.random() * timeouts.length);
@@ -49,7 +49,33 @@ async function makeSeriesCalls(id) {
   console.log("\ndone making series calls for id: " + id + "\n\n");
 }
 ```
-The program awaits the first promise to `fulfill` before calling the second one and so on. The total time taken for all 4 calls would be the sum of time taken for each call (well, maybe slightly more due to the event loop).
+The program awaits the first promise to `fulfill` before calling the second one and so on. **The total time taken for all 4 calls would be the sum of time taken for each call** (well, maybe slightly more due to the event loop). Also, note that **if one of the 4 calls** `reject` then all calls below it won't be made, since the execution will go into the `catch` block. This can be fixed by refactoring the code (use a `for` loop and add `try catch` inside). 
 
-While awaiting, the program (main thread) may execute other programs. Let's simulate this by calling  
+While awaiting, the program (main thread) may execute other programs. Let's simulate this by calling `makeSeriesCalls()` 3 times from the global context.
+
+```js
+makeSeriesCalls(1);
+makeSeriesCalls(2);
+makeSeriesCalls(3);
+``` 
+### Output
+One possible output is as follows:
+```
+making series calls for id: 1
+making series calls for id: 2
+making series calls for id: 3
+
+{"id":3,"message":"Internal exception","status":500,"timeout":0}
+done making series calls for id: 3
+
+{"id":1,"message":"Internal exception","status":500,"timeout":0}
+done making series calls for id: 1
+
+{"id":2,"message":"The call was successfull","status":200,"timeout":4000} 
+{"id":2,"message":"The call was successfull","status":200,"timeout":2000} 
+{"id":2,"message":"The call was successfull","status":200,"timeout":2000} 
+{"id":2,"message":"The call was successfull","status":200,"timeout":5000}
+done making series calls for id: 2
+```
+The important part to note is that the successful call, ie. call #2, returned the result after 13s, which is the sum of time taken for each call. The calls #3 and #1 returned internal exception because one of the inner calls to the microservice failed, and we didn't implement partial failure handling. Well, this is not desired in an API gateway. We would wanna call the microservices in parallel. 
 
