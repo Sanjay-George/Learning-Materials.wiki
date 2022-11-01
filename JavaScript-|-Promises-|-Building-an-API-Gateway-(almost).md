@@ -82,7 +82,7 @@ The important part to note is that the successful call, ie. call #2, returned th
 
 
 ## Parallel calls using `Promise.all()`
-In order to make parallel calls, we can use `Promise.all()`. 
+In order to make parallel calls, we can use `Promise.all()`. It is one of the promise methods that allows [concurrency. Read more at MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise#promise_concurrency)
 
 ```js
 async function makeParallelCalls(id) {
