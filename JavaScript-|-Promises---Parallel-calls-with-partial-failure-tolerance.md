@@ -20,8 +20,10 @@ Let's create an async method `callService` (stupid name, I know). This async fun
       if (!timeout) {
         reject(JSON.stringify({ id: id, message: "Internal exception", status: 500, timeout: timeout }))
       }
-      resolve(JSON.stringify({ id: id, message: "The call was successfull", status: 200, timeout: timeout }));
+      resolve(JSON.stringify({ id: id, message: "Success", status: 200, timeout: timeout }));
     }, timeout);
   });
 }
 ``` 
+
+The `timeouts` variable contains various timeout that we will use to simulate different time taken for each microservice response. We will use a timeout of 0 to simulate a failure in the call to a microservice.  
