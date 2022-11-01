@@ -105,7 +105,7 @@ async function makeParallelCalls(id) {
   console.log("\ndone making parallel calls for id: " + id + "\n");
 }
 ```
-`Promise.all()` [MDN Link](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all) takes an iterable of promises and returns a single promise, which resolves when all of the promises resolve, and rejects if one of them reject. So, if one of the calls rejects, we don't get the result for any of the calls, which means there is no support for partial failure handling. **The total time taken for all 4 calls, assuming none of them reject, will be the time taken for the slowest call (maximum timeout)**
+`Promise.all()` [[MDN Link](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)] takes an iterable of promises and returns a single promise, which resolves when all of the promises resolve, and rejects if one of them reject. So, if one of the calls rejects, we don't get the result for any of the calls, which means there is no support for partial failure handling. **The total time taken for all 4 calls, assuming none of them reject, will be the time taken for the slowest call (maximum timeout)**
 ```js
 // simulate calling API gateway from client web server 3 times
 makeParallelCalls(1);
