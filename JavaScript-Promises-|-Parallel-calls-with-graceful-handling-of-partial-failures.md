@@ -196,6 +196,9 @@ Here, all 3 calls return after 5 seconds, since the slowest microservice call in
 ## Aside: Parallelism and single-threaded JS
 JS is single-threaded. So concurrent execution of tasks just seem parallel, they aren't really. It's just a quick switch between different tasks, which is at the core of async programming. If you really want parallel execution in JS, use [worker threads](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API).
 
+
+**Note:** Sometimes the word "parallel" was used instead of concurrency. While writing this wiki, I was still not very clear between concurrency and parallelism and hence the mistakes. It's important to know that concurrency is not same as parallelism. 
+
 ## Outro
 Bye! 🙋‍♂️
 
