@@ -1,7 +1,7 @@
 # JavaScript Promises 🤝
 There are a million resources on what JS promises are. I am not gonna repeat them here. Just check out the [MDN docs here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 
-The point of this Wiki is to show the various ways to use JS promises, and specifically point out a way to make _parallel async calls_ with _partial failure handling_. This would be especially useful for API gateways, where calls to different microservices are to be made in parallel and in case some of the calls fail, the results from the remaining microservices need to be returned in a graceful manner. 
+The point of this Wiki is to show the various ways to use JS promises, and specifically point out a way to make _concurrent async calls_ with _partial failure handling_. This would be especially useful for API gateways, where calls to different microservices are to be made in parallel and in case some of the calls fail, the results from the remaining microservices need to be returned in a graceful manner. 
 
 Let's get started! 🏃
 
@@ -81,14 +81,14 @@ done making series calls for id: 2
 The important part to note is that the successful call, ie. call #2, returned the result after 13s, which is the sum of time taken for each call. The calls #3 and #1 returned internal exception because one of the inner calls to the microservice failed and we haven't implemented partial failure handling. This approach doesn't work for an API gateway. We would wanna call the microservices in parallel. 
 
 
-## Approach 2: Parallel calls using `Promise.all()`
-In order to make parallel calls, we can use `Promise.all()`. It is one of the promise methods that allows [concurrency. Read more at MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise#promise_concurrency)
+## Approach 2: Concurrent calls using `Promise.all()`
+In order to make concurrent calls, we can use `Promise.all()`. It is one of the promise methods that allows [concurrency. Read more at MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise#promise_concurrency)
 
 ```js
 async function makeParallelCalls(id) {
   console.log("making parallel calls for id: " + id);
   try {
-    // simulate 4 parallel calls 
+    // simulate 4 concurrent calls 
     const [res1, res2, res3, res4] = await Promise.all(
       [
         callService(id),
@@ -102,7 +102,7 @@ async function makeParallelCalls(id) {
   catch (ex) {
     console.log(ex)
   }
-  console.log("\ndone making parallel calls for id: " + id + "\n");
+  console.log("\ndone making concurrent calls for id: " + id + "\n");
 }
 ```
 `Promise.all()` [[MDN Link](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)] takes an iterable of promises and returns a single promise, which resolves when all of the promises resolve, and rejects if one of them reject. So, if one of the calls rejects, we don't get the result for any of the calls, which means there is **no support for partial failure handling**. **The total time taken for all 4 calls, assuming none of them reject, will be the time taken for the slowest call (maximum timeout)**
@@ -137,14 +137,14 @@ done making parallel calls for id: 1
 ```
 Calls #3 fails immediately due to one of the microservice calls getting rejected. Call #2 resolves after 4 seconds (which is the most time taken by a microservice call within call #2) and call #1 resolves after 5 seconds (same reason).
 
-Hence, by using `Promise.all()` we are able to make parallel calls and reduce the overall time for making async calls, but we aren't able to handle partial failures gracefully.
+Hence, by using `Promise.all()` we are able to make concurrent calls and reduce the overall time for making async calls, but we aren't able to handle partial failures gracefully.
 
-## Approach 3: Parallel calls using `Promise.allSettled()`
+## Approach 3: Concurrent calls using `Promise.allSettled()`
 `Promise.allSettled()` is another promise method that allows concurrent execution of promise tasks. 
 
 ```js
 async function makeParallelCallsWithSettle(id) {
-  console.log("making parallel calls with partial failure handling for id: " + id);
+  console.log("making concurrent calls with partial failure handling for id: " + id);
   const [res1, res2, res3, res4] = await Promise.allSettled(
     [
       callService(id),
@@ -194,7 +194,7 @@ done making parallel calls with partial failure handling for id: 3
 Here, all 3 calls return after 5 seconds, since the slowest microservice call in each of them takes 5 seconds. Also, even if any microservice call fails, it is gracefully handled and returned with the appropriate error status and code. 
 
 ## Aside: Parallelism and single-threaded JS
-JS is single-threaded. So concurrent execution of tasks just seem concurrent, they aren't really. It's just a quick switch between different tasks, which is at the core of async programming. If you really want parallel execution in JS, use [worker threads](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API).
+JS is single-threaded. So concurrent execution of tasks just seem parallel, they aren't really. It's just a quick switch between different tasks, which is at the core of async programming. If you really want parallel execution in JS, use [worker threads](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API).
 
 ## Outro
 Bye! 🙋‍♂️
